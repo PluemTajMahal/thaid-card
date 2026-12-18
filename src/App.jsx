@@ -17,6 +17,15 @@ import {
   ScanLine,
   Settings2,
   UserRound,
+  Car,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Info,
+  LogIn,
+  LogOut,
+  ShieldCheck,
+  BellRing,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -356,6 +365,14 @@ function App() {
 
     <main className="phone" aria-label="ThaiD React screen">
       <div className="scroll-area">
+      {activeTab === "docs" ? (
+        <DocsScreen />
+      ) : activeTab === "history" ? (
+        <HistoryScreen />
+      ) : activeTab === "settings" ? (
+        <SettingsScreen />
+      ) : (
+        <>
       <section className="hero">
         <header className="profile-row">
           <img className="avatar" src="/assets/avatar.png" alt="Profile" />
@@ -490,6 +507,8 @@ function App() {
           <time dateTime="2025-02-06">6/02/25</time>
         </article>
       </section>
+        </>
+      )}
       </div>
 
       <button className="help-button" type="button" aria-label="ช่วยเหลือ">
@@ -614,6 +633,90 @@ function SectionHeader({ title }) {
         <ChevronRight size={27} />
       </a>
     </div>
+  );
+}
+
+function TabRow({ icon: Icon, color, title, sub, time, danger }) {
+  return (
+    <button className={`tab-row${danger ? " setting-logout" : ""}`} type="button">
+      <span className={`tab-row-icon ic-${color}`}>
+        <Icon size={30} />
+      </span>
+      <span className="tab-row-text">
+        <span className="tab-row-title">{title}</span>
+        {sub && <span className="tab-row-sub">{sub}</span>}
+      </span>
+      {time ? <span className="tab-row-time">{time}</span> : <ChevronRight size={26} className="tab-row-chev" />}
+    </button>
+  );
+}
+
+function DocsScreen() {
+  const docs = [
+    { icon: IdCard, color: "blue", title: "บัตรประจำตัวประชาชน", sub: "กรมการปกครอง" },
+    { icon: Home, color: "green", title: "ทะเบียนบ้าน", sub: "กรมการปกครอง" },
+    { icon: Car, color: "blue", title: "ใบอนุญาตขับขี่", sub: "กรมการขนส่งทางบก" },
+    { icon: HeartPulse, color: "red", title: "สิทธิการรักษาพยาบาล", sub: "สปสช." },
+    { icon: GraduationCap, color: "blue", title: "วุฒิการศึกษา", sub: "กระทรวงศึกษาธิการ" },
+  ];
+  return (
+    <section className="tab-page" aria-label="เอกสาร">
+      <h2 className="tab-page-title">เอกสารของฉัน</h2>
+      <div className="tab-list">
+        {docs.map((d) => (
+          <TabRow key={d.title} {...d} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HistoryScreen() {
+  const items = [
+    { icon: ShieldCheck, color: "green", title: "ยืนยันตัวตนสำเร็จ", time: "วันนี้ 09:42" },
+    { icon: FileText, color: "blue", title: "แสดงบัตรประชาชน", time: "วันนี้ 08:15" },
+    { icon: LogIn, color: "blue", title: "เข้าสู่ระบบ", time: "เมื่อวาน 20:03" },
+    { icon: ScanLine, color: "gray", title: "สแกน QR ยืนยันตัวตน", time: "18 ธ.ค. 68" },
+    { icon: Lock, color: "red", title: "เปลี่ยนรหัสผ่าน", time: "15 ธ.ค. 68" },
+  ];
+  return (
+    <section className="tab-page" aria-label="ประวัติ">
+      <h2 className="tab-page-title">ประวัติการใช้งาน</h2>
+      <div className="tab-list">
+        {items.map((d) => (
+          <TabRow key={d.title} {...d} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SettingsScreen() {
+  const items = [
+    { icon: UserRound, color: "blue", title: "ข้อมูลส่วนตัว", sub: "ชื่อ, ที่อยู่, เบอร์โทร" },
+    { icon: Globe, color: "blue", title: "ภาษา", sub: "ไทย" },
+    { icon: BellRing, color: "green", title: "การแจ้งเตือน", sub: "เปิดใช้งาน" },
+    { icon: ShieldCheck, color: "green", title: "ความปลอดภัย", sub: "รหัสผ่าน, การยืนยันตัวตน" },
+    { icon: Info, color: "gray", title: "เกี่ยวกับแอปพลิเคชัน", sub: "เวอร์ชัน 1.0.0" },
+    { icon: LogOut, color: "red", title: "ออกจากระบบ", danger: true },
+  ];
+  return (
+    <section className="tab-page" aria-label="ตั้งค่า">
+      <h2 className="tab-page-title">ตั้งค่า</h2>
+      <div className="setting-profile">
+        <img className="setting-avatar" src="/assets/avatar.png" alt="Profile" />
+        <span className="setting-profile-text">
+          <span className="setting-profile-name">บัญชีของฉัน</span>
+          <span className="setting-profile-sub">ThaiD Digital ID</span>
+        </span>
+      </div>
+      <div className="tab-list">
+        {items.map((d) => (
+          <TabRow key={d.title} {...d} />
+        ))}
+      </div>
+      <p className="tab-version">ThaiD • เวอร์ชัน 1.0.0</p>
+    </section>
   );
 }
 
